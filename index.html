@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vojtěch Prokeš | Osobní & Online Trenér</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* --- CSS STYLY --- */
+:root {
+  --bg: #0d0f14; --bg2: #13161e; --bg3: #1a1e2a; --card: #181c27;
+  --accent: #ff6b35; --accent2: #ff9a6c; --blue: #4a90d9;
+  --white: #f0ede8; --muted: #6b7280; --border: rgba(255,255,255,0.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* Navigace */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 56px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(13,15,20,.95) 0%,transparent 100%);backdrop-filter:blur(12px)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--white);text-decoration:none}
+.logo em{color:var(--accent);font-style:normal}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;text-transform:uppercase;transition:color .25s}
+.nav-links a:hover{color:var(--white)}
+.nav-btn{background:var(--accent);color:#fff;padding:11px 28px;font-family:'Syne',sans-serif;font-weight:700;text-transform:uppercase;text-decoration:none;border-radius:2px}
+
+/* Hero Sekce */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:0 56px;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:80px 80px}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(4rem,10vw,9.5rem);line-height:.88}
+.orange{color:var(--accent)}
+.ghost{-webkit-text-stroke:1.5px rgba(240,237,232,.2);color:transparent}
+
+/* Karty Služeb */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1200px;margin:50px auto}
+.s-card{background:var(--card);border:1px solid var(--border);padding:44px 36px;border-radius:4px;transition:all .35s}
+.s-card:hover{border-color:var(--accent);transform:translateY(-6px)}
+.s-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.5rem;margin-bottom:14px}
+.s-price{color:var(--accent);font-weight:700;font-size:1.3rem;margin-top:20px}
+
+/* Animace odhalení */
+.rev{opacity:0;transform:translateY(30px);transition:all .8s ease-out}
+.rev.on{opacity:1;transform:translateY(0)}
+
+/* Responzivita */
+@media(max-width:900px){
+  nav{padding:18px 22px}
+  .nav-links{display:none}
+  .services-grid{grid-template-columns:1fr}
+  .hero{padding:0 22px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">VP<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">O mně</a></li>
+    <li><a href="#services">Služby</a></li>
+    <li><a href="#booking">Rezervace</a></li>
+  </ul>
+  <a href="#booking" class="nav-btn">Začít teď</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <h1>VOJTĚCH<br><span class="orange">PROKEŠ</span><br><span class="ghost">TRENÉR</span></h1>
+    <p style="color:var(--muted); margin: 20px 0; max-width: 500px;">Osobní a online trenér se zaměřením na výsledky podložené vědou.</p>
+    <a href="#booking" class="nav-btn" style="display:inline-block; padding: 15px 40px;">Chci výsledky</a>
+  </div>
+</section>
+
+<section id="services" style="padding: 100px 56px;">
+  <div class="rev">
+    <h2 style="font-family:'Syne'; font-size: 3rem; margin-bottom: 40px;">MOJE <span class="orange">SLUŽBY</span></h2>
+  </div>
+  <div class="services-grid">
+    <div class="s-card rev">
+      <div class="s-name">Osobní Trénink</div>
+      <p style="color:var(--muted)">1 na 1 vedení v Praze ve Winning Fitness.</p>
+      <div class="s-price">Od 800 Kč / hod</div>
+    </div>
+    <div class="s-card rev">
+      <div class="s-name">Online Coaching</div>
+      <p style="color:var(--muted)">Kompletní vedení na dálku a podpora 24/7.</p>
+      <div class="s-price">Od 2 500 Kč / měs</div>
+    </div>
+    <div class="s-card rev">
+      <div class="s-name">Tréninkový Plán</div>
+      <p style="color:var(--muted)">Individuální plán sestavený na tvůj cíl.</p>
+      <div class="s-price">Od 1 200 Kč</div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* --- JAVASCRIPT --- */
+// Scroll Reveal efekt
+const revEls = document.querySelectorAll('.rev');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('on');
+    }
+  });
+}, { threshold: 0.1 });
+
+revEls.forEach(el => observer.observe(el));
+
+// Smooth Scroll pro odkazy
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({
+      behavior: 'smooth'
+    });
+  });
+});
+</script>
+
+</body>
+</html>
